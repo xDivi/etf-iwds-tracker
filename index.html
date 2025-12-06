@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi ETF IWDS</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Suivi des achats IWDS</h1>
+            <p>Historique des investissements pour ma nièce</p>
+        </header>
+
+        <main>
+            <div class="chart-container">
+                <canvas id="etfChart"></canvas>
+            </div>
+
+            <div class="purchases">
+                <h2>Derniers achats</h2>
+                <div id="purchasesList" class="purchases-list">
+                    <!-- Les achats seront ajoutés ici par JavaScript -->
+                </div>
+                
+                <div class="add-purchase">
+                    <h3>Ajouter un achat</h3>
+                    <form id="purchaseForm">
+                        <div class="form-group">
+                            <label for="purchaseDate">Date :</label>
+                            <input type="date" id="purchaseDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shares">Nombre de parts :</label>
+                            <input type="number" id="shares" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Prix par part (€) :</label>
+                            <input type="number" id="price" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="occasion">Occasion :</label>
+                            <input type="text" id="occasion" placeholder="Noël, Anniversaire, etc." required>
+                        </div>
+                        <button type="submit">Ajouter l'achat</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
